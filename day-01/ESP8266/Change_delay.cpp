@@ -1,23 +1,20 @@
-/*void setup() {
-  pinMode(2, OUTPUT);   // GPIO2
+#include <Arduino.h>
+
+// ESP8266 onboard LED is connected to GPIO2 and is active-LOW.
+constexpr uint8_t LED_PIN = 2;
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+  digitalWrite(LED_PIN, HIGH); // Start with LED OFF
 }
 
 void loop() {
-  digitalWrite(2, LOW);   // LED ON (active LOW)
-  delay(1000);
-  digitalWrite(2, HIGH);  // LED OFF
-  delay(1000);
-} */
-void setup(){
-  pinMode(2, OUTPUT);
-}
-void loop() {
-  digitalWrite(2,LOW);
+  digitalWrite(LED_PIN, LOW);  // LED ON
   delay(500);
-  digitalWrite(2,HIGH);
+  digitalWrite(LED_PIN, HIGH); // LED OFF
   delay(1000);
-  digitalWrite(2,LOW);
+  digitalWrite(LED_PIN, LOW);  // LED ON
   delay(1000);
-  digitalWrite(2,HIGH);
+  digitalWrite(LED_PIN, HIGH); // LED OFF
   delay(2000);
 }

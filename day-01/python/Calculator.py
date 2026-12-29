@@ -1,12 +1,35 @@
-number1= float(input("Enter fast number :"))
-number2 = float(input("Enter second number :"))
+"""Basic arithmetic calculator for CST Day 1 Python homework."""
 
-addition = number1 + number2
-subtraction = number1 - number2
-Multiplication = number1 * number2
-Divition = number1 / number2 if number2 != 0 else "Error! Divition by zero."
-print("\n ------------------OUTPOT------------------------")
-print("Addition is : ",addition)
-print("Subtraction is : ",subtraction)
-print("Multiplication is : ",Multiplication)
-print("Divition is : ",Divition)
+
+def calculate(number1: float, number2: float) -> dict[str, float | str]:
+    """Return addition, subtraction, multiplication, and safe division results."""
+    return {
+        "addition": number1 + number2,
+        "subtraction": number1 - number2,
+        "multiplication": number1 * number2,
+        "division": number1 / number2 if number2 != 0 else "Error! Division by zero.",
+    }
+
+
+def _read_float(prompt: str) -> float:
+    while True:
+        try:
+            return float(input(prompt))
+        except ValueError:
+            print("Invalid input. Please enter a valid number.")
+
+
+def main() -> None:
+    number1 = _read_float("Enter first number: ")
+    number2 = _read_float("Enter second number: ")
+    results = calculate(number1, number2)
+
+    print("\n------------------ OUTPUT ------------------")
+    print(f"Addition is       : {results['addition']}")
+    print(f"Subtraction is    : {results['subtraction']}")
+    print(f"Multiplication is : {results['multiplication']}")
+    print(f"Division is       : {results['division']}")
+
+
+if __name__ == "__main__":
+    main()

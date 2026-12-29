@@ -13,6 +13,7 @@ Daily homework, lab practice, exam preparation, and study notes for the **Comput
 | [`day-01/`](./day-01/) | C Programming, ESP8266 (IoT), Linux, Python, Web |
 | [`day-02/`](./day-02/) | Python, C Programming |
 | [`exam/`](./exam/) | Basic Electronics ([`Basic_Electronic/`](./exam/Basic_Electronic/)), Python ([`python/`](./exam/python/)) |
+| [`tests/`](./tests/) | Automated `unittest` suite for Python exercises |
 
 ### Standalone Study Notes
 | File | Topic |
@@ -36,6 +37,8 @@ cst-daily-homework/
 ├── exam/
 │   ├── Basic_Electronic/
 │   └── python/
+├── tests/
+│   └── test_exercises.py
 ├── Quantum-Number-Q1.md
 ├── s+d.md
 ├── .gitignore
@@ -43,14 +46,25 @@ cst-daily-homework/
 └── README.md
 ```
 
-## How to Use
+## How to Run & Test
 
 ```bash
 git clone https://github.com/MahediIslamNadim/cst-daily-homework.git
 cd cst-daily-homework
 ```
 
-Browse any day or exam folder to run the Python/C practice files or review the Markdown study notes.
+### Run Python Exercises & Unit Tests
+```bash
+python3 day-01/python/Calculator.py
+python3 day-02/PYTHON/python_code.py
+python3 -m unittest discover -s tests -v
+```
+
+### Compile & Run C Exercises
+```bash
+gcc -Wall -Wextra "day-01/ c-programming/Hello_CST.c" -o hello_cst && ./hello_cst
+gcc -Wall -Wextra day-02/c-programming/ChomeWork.c -o day2_hw && ./day2_hw
+```
 
 ## References
 
